@@ -876,13 +876,12 @@ button,.btn,.need,.gcard,.gopt,.gpill,.chip{transition:transform .16s var(--ease
     }
   }
   function syncCompanion() {
+    // The on-screen companion avatar is disabled by request: it is kept off the chat
+    // so it does not cover the screen. Voice still works through the microphone button,
+    // and the inline exercise animations are unaffected.
     const slot = $('companion'); if (!slot) return;
-    const show = !$('chat').hidden;
-    if (show && !Companion.api) {
-      Companion.api = stage3d('companion', null, null, { compact: true, noButton: true });
-      Companion.api.el.addEventListener('click', cmpTap); $('cmpStage').appendChild(Companion.api.el);
-    }
-    slot.hidden = !show; if (!show && Companion.full) setFull(false);
+    slot.hidden = true;
+    if (Companion.full) setFull(false);
     setVars();
   }
   function setFull(on) {
@@ -2183,6 +2182,86 @@ button,.btn,.need,.gcard,.gopt,.gpill,.chip{transition:transform .16s var(--ease
     // Step-up rule: no improvement, or still highly stressed, raises the level to at least moderate.
     const lvl = stepUpLevel();
     if (lvl > S.level) { S.level = lvl; S.reasons.push('No clear improvement after self-help'); }
+    S.lastConclusion = conclusion;
+    S.satisfied = sessionSatisfied();
+
+    // If the student is not feeling better and the brief questionnaires have not
+    // run yet this session, offer them (with permission) plus one short game.
+    if (!S.satisfied && !S.checkinDone && !S.deeperDone) {
+      const ok = await offerDeeper();
+      if (ok) { await deeperAssessment(); return; }
+    }
+    await concludeSession(conclusion);
+  }
+
+  /* Was the session enough on its own? Real relief and low risk means yes. */
+  function sessionSatisfied() {
+    const b = S.scoreBefore, a = S.scoreAfter;
+    const improved = (b != null && a != null) ? (a <= b - 2 && a <= 5) : false;
+    return improved && S.level < 2 && !S.crisis;
+  }
+
+  /* Permission card, shown only when the after-check shows little relief. */
+  function offerDeeper() {
+    return new Promise(function (resolve) {
+      setPhase('link');
+      addMsg('ai', 'Thank you for being honest that this has not lifted things much yet. With your permission, I would like to ask a few short, standard questions and suggest one brief exercise. It helps me understand what is going on and prepare a summary you can take to ' + contact() + '. Would that be okay?');
+      const card = el('div', 'card');
+      const row = el('div', 'row');
+      const no = btnEl('btn ghost', 'No, thank you', function () { yes.disabled = true; no.disabled = true; addMsg('ai', 'That is completely fine. I will keep this to what you have shared.'); resolve(false); });
+      const yes = btnEl('btn', 'Yes, that is okay', function () { yes.disabled = true; no.disabled = true; resolve(true); });
+      row.appendChild(yes); row.appendChild(no); card.appendChild(row); addNode(card);
+    });
+  }
+
+  /* Deeper step after an unsatisfactory check-out: the brief questionnaires (if not
+     already done this session) and one scored mind-game, then the summary and referral. */
+  async function deeperAssessment() {
+    S.deeperDone = true;
+    if (!S.checkinDone) {
+      S.checkinDone = true; setPhase('screen'); clearTray();
+      addMsg('ai', 'Thank you. These are a few brief, standard questions that counsellors often use. They are not a diagnosis; they just help me see how strongly things have been affecting you.');
+      const phq = [], gad = [];
+      for (let i = 0; i < 2; i++) phq[i] = await askOne('Mood question ' + (i + 1) + ' of 2', PHQ[i], FREQ, STEM);
+      for (let i = 0; i < 2; i++) gad[i] = await askOne('Worry question ' + (i + 1) + ' of 2', GAD[i], FREQ, STEM);
+      if (phq[0] + phq[1] >= 3) for (let i = 2; i < 9; i++) phq[i] = await askOne('Mood question ' + (i + 1) + ' of 9', PHQ[i], FREQ, STEM);
+      if (gad[0] + gad[1] >= 3) for (let i = 2; i < 7; i++) gad[i] = await askOne('Worry question ' + (i + 1) + ' of 7', GAD[i], FREQ, STEM);
+      const imp = await askOne('Last question', 'Overall, how much have these difficulties affected your studies, sleep or relationships?',
+        [['Not at all', 0], ['A little', 1], ['Quite a lot', 2], ['Extremely', 3]]);
+      let res = null;
+      try { res = await run('evaluate', { asq: S.asq, phq: phq, gad: gad, impairment: imp }); } catch (e) { res = null; }
+      if (!res) res = { level: 2, reasons: ['Scoring was unavailable'], phq9: null, phq2: null, gad7: null, gad2: null, item9: 0 };
+      S.level = Math.max(S.level, res.level);
+      (res.reasons || []).forEach(function (r) { if (S.reasons.indexOf(r) < 0) S.reasons.push(r); });
+      S.phqTotal = res.phq9 != null ? res.phq9 : res.phq2;
+      S.gadTotal = res.gad7 != null ? res.gad7 : res.gad2;
+      if (res.item9 >= 1 && (!S.asq || S.asq.q5 !== 'yes')) {
+        const a5 = await askOne('Safety check', 'You mentioned that thoughts of being better off dead, or of hurting yourself, have come up. Are you having thoughts of killing yourself right now?', YN);
+        if (a5 === 'yes') { handleUrgent('PHQ-9 item 9 endorsed with current suicidal thoughts.'); return; }
+        S.risk = 'positive';
+      }
+      showTriage();
+    }
+    // Suggest one scored mind-game. Playing it is optional; the summary notes the effort.
+    setPhase('link');
+    addMsg('ai', 'Here is a short mind-game that many students find helps in moments like this. It is optional, and whatever you do is noted in your summary.');
+    gameOffer(pickGameId());
+    const card = el('div', 'card');
+    card.appendChild(el('p', null, 'Whenever you are ready, I will put together your summary and the option to contact ' + contact() + '.'));
+    card.appendChild(btnEl('btn', 'Prepare my summary', function () { card.remove(); concludeSession(S.lastConclusion); }));
+    addNode(card);
+  }
+
+  function pickGameId() {
+    const sym = (S.symptom || '').toLowerCase();
+    const map = [[/sleep|insomnia/, 'control'], [/anx|panic|worry/, 'zoomout'], [/overthink|rumin/, 'detective'], [/low|sad|depress/, 'gratitude'], [/exam|study|focus/, 'zoomout'], [/criti/, 'reframe']];
+    for (let i = 0; i < map.length; i++) if (map[i][0].test(sym)) return map[i][1];
+    return (typeof GAMES !== 'undefined' && GAMES[0] && GAMES[0].id) || 'detective';
+  }
+
+  /* Centralised ending: escalate if needed, offer the counsellor, log, build the PDF report. */
+  async function concludeSession(conclusion) {
+    if (S.concluded) return; S.concluded = true;
     if (S.level >= 3) escalate();
     setPhase('link');
     if (S.level >= 2 && !S.referred) {
@@ -2190,9 +2269,22 @@ button,.btn,.need,.gcard,.gopt,.gpill,.chip{transition:transform .16s var(--ease
       await referralCard({ intro: 'Sharing your contact details is your choice.' });
     }
     logNow(conclusion || ('Stress ' + (S.scoreBefore || '?') + ' to ' + S.scoreAfter + ' after ' + (S.exercise ? S.exercise.title : 'session') + '. Triage level ' + S.level + '.'));
+    reportNow(!S.satisfied || S.level >= 3 || S.crisis);
     setPhase('done');
     addMsg('sys', 'Your session is complete. You can return at any time. If things become harder, use Urgent help at the top of the page.');
     talkBtn(); newSessionBtn();
+  }
+
+  /* Builds the per-session PDF and, when the rule fires, emails it to the counsellor. */
+  function reportNow(notify) {
+    run('makeSessionReport', {
+      sessionId: S.sessionId, studentId: S.studentId, anonymous: S.anonymous,
+      studentName: S.studentName, studentContact: S.studentContact,
+      emotion: S.emotion, rootCause: S.rootCause, exercise: S.exercise ? S.exercise.title : '',
+      scoreBefore: S.scoreBefore, scoreAfter: S.scoreAfter, conclusion: S.lastConclusion,
+      asq: S.asqResult, phq: S.phqTotal, gad: S.gadTotal, level: S.level, crisis: S.crisis,
+      referral: S.referred, satisfied: S.satisfied, notify: !!notify
+    }).catch(function () {});
   }
   function stepUpLevel() {
     const noGain = S.scoreAfter != null && S.scoreBefore != null && S.scoreAfter >= S.scoreBefore;
@@ -2279,6 +2371,7 @@ button,.btn,.need,.gcard,.gopt,.gpill,.chip{transition:transform .16s var(--ease
             scoreBefore: S.scoreBefore, scoreAfter: S.scoreAfter
           });
           S.referred = true;
+          reportNow(true);
           const lv = Math.max(2, S.level);
           const base = (S.cfg.response && S.cfg.response[lv]) || 'The counselling team will review your request.';
           lock((r.emailed ? 'Your request has been sent. ' : 'Your request has been saved for the counselling team. Please also contact them directly using the details above. ') + base);
@@ -2303,6 +2396,7 @@ button,.btn,.need,.gcard,.gopt,.gpill,.chip{transition:transform .16s var(--ease
     escalate();
     referralCard({ urgent: true, intro: 'If you share your contact details, the counselling team is alerted straight away during working hours. Please do not wait for a reply if you are in danger.' });
     logNow('Urgent pathway shown: ' + (reason || 'risk flagged') + '. Student directed to emergency and support contacts.');
+    reportNow(true);
     newSessionBtn();
   }
 
