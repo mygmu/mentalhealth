@@ -470,7 +470,7 @@ button,.btn,.need,.gcard,.gopt,.gpill,.chip{transition:transform .16s var(--ease
         <label class="choice"><input type="radio" name="idmode" id="modeShare" value="share"><span><strong>Share my details.</strong> So the counsellor can follow up if needed.</span></label>
         <div id="detailFields" hidden>
           <div class="field"><label for="sname">Name</label><input id="sname" maxlength="60" autocomplete="off" placeholder="Your name"></div>
-          <div class="field"><label for="sid">Student ID</label><input id="sid" maxlength="20" autocomplete="off" placeholder="Your student ID"></div>
+          <div class="field"><label for="sid">Registration number</label><input id="sid" maxlength="20" autocomplete="off" placeholder="Your registration number"></div>
           <div class="field"><label for="sprog">Programme and year (optional)</label><input id="sprog" maxlength="60" autocomplete="off" placeholder="e.g. MBBS, Year 2"></div>
           <div class="field"><label for="scontact">Email or phone (optional)</label><input id="scontact" maxlength="80" autocomplete="off" placeholder="So the counsellor can reach you"></div>
         </div>
@@ -1149,7 +1149,7 @@ button,.btn,.need,.gcard,.gopt,.gpill,.chip{transition:transform .16s var(--ease
         else if (S.phase === 'support') {
           if (r.suggest === 'sound') setTimeout(openSoundPanel, 900);
           else if (r.suggest === 'music') setTimeout(openMusicPanel, 900);
-          else if (r.suggest === 'technique') setTimeout(openTechniqueMenu, 900);
+          else if (r.suggest === 'technique') setTimeout(function () { launchTechnique(r.exerciseKey || S.exerciseKey); }, 900);
           else if (r.suggest === 'video') setTimeout(function () { videoCard(r.videoQuery || contextVideoQuery(), true); }, 900);
           else if (r.suggest === 'game' && r.gameId) setTimeout(function () { gameOffer(r.gameId); }, 900);
           else if (r.offerCheckin && !S.checkinOffered && !S.checkinDone) setTimeout(offerCheckin, 1100);
@@ -2089,17 +2089,35 @@ button,.btn,.need,.gcard,.gopt,.gpill,.chip{transition:transform .16s var(--ease
     card.appendChild(box); addNode(card);
   }
 
+  /* Opens the guided animation tool for the technique the AI offered (or the best fit),
+     rather than a menu, and turns voice narration on so each step is read aloud. */
+  function launchTechnique(key) {
+    const list = (S.cfg && S.cfg.exercises) || [];
+    if (!list.length) return;
+    const ex = (key && list.find(function (e) { return e.key === key; })) ||
+      (S.symptom && list.find(function (e) { return e.tags && e.tags.some(function (t) { return t.toLowerCase() === S.symptom.toLowerCase(); }); })) ||
+      null;
+    if (ex) runTechnique(ex); else openTechniqueMenu();
+  }
+
+  /* When a guided tool opens, turn on voice so the steps are read aloud automatically. */
+  function autoVoiceOn() {
+    if (!S.voiceOn && !S.voiceBlocked) { S.voiceOn = true; syncVoiceBtn(); syncCompanion(); }
+  }
+
   /* Standalone technique runner for the toolbar. Returns to the conversation, not the clinical check-out. */
   function runTechnique(ex) {
     const prev = S.phase;
     setPhase('practice'); S.exercise = ex;
-    addMsg('ai', 'Let us try ' + ex.title + ' together. I will share one step at a time; take it at your own pace.');
+    autoVoiceOn();
+    addMsg('ai', 'Let us do ' + ex.title + ' together now. I will guide you one step at a time and read each step aloud. Take it at your own pace.');
     techStep(ex, 0, prev);
   }
   function techStep(ex, i, backTo) {
     const steps = ex.steps, card = document.createElement('div'); card.className = 'card';
     const tag = document.createElement('span'); tag.className = 'step'; tag.textContent = 'Step ' + (i + 1) + ' of ' + steps.length;
     const p = document.createElement('p'); p.textContent = steps[i];
+    if (S.voiceOn) speak(steps[i]);
     const anim = EX_ANIM[ex.key];
     card.appendChild(tag); card.appendChild(p);
     if (anim && anim.step === i) card.appendChild(anim.make(steps[i]));
@@ -2141,13 +2159,15 @@ button,.btn,.need,.gcard,.gopt,.gpill,.chip{transition:transform .16s var(--ease
     setPhase('practice');
     S.exercise = chooseExercise();
     if (!S.exercise) { startCheckout(); return; }
-    addMsg('ai', 'Let us try ' + S.exercise.title + '. I will share one step at a time. Tell me when you are ready for the next one.');
+    autoVoiceOn();
+    addMsg('ai', 'Let us try ' + S.exercise.title + '. I will share one step at a time and read it aloud. Tell me when you are ready for the next one.');
     showStep(0);
   }
   function showStep(i) {
     const steps = S.exercise.steps, card = document.createElement('div'); card.className = 'card';
     const tag = document.createElement('span'); tag.className = 'step'; tag.textContent = 'Step ' + (i + 1) + ' of ' + steps.length;
     const p = document.createElement('p'); p.textContent = steps[i];
+    if (S.voiceOn) speak(steps[i]);
     const b = document.createElement('button'); b.className = 'btn'; b.type = 'button';
     b.textContent = i + 1 < steps.length ? 'I did this, show the next step' : 'I have finished';
     b.onclick = function () { b.disabled = true; if (i + 1 < steps.length) showStep(i + 1); else startCheckout(); };
@@ -2279,7 +2299,7 @@ button,.btn,.need,.gcard,.gopt,.gpill,.chip{transition:transform .16s var(--ease
   function reportNow(notify) {
     run('makeSessionReport', {
       sessionId: S.sessionId, studentId: S.studentId, anonymous: S.anonymous,
-      studentName: S.studentName, studentContact: S.studentContact,
+      studentName: S.studentName, studentContact: S.studentContact, program: S.studentProgram,
       emotion: S.emotion, rootCause: S.rootCause, exercise: S.exercise ? S.exercise.title : '',
       scoreBefore: S.scoreBefore, scoreAfter: S.scoreAfter, conclusion: S.lastConclusion,
       asq: S.asqResult, phq: S.phqTotal, gad: S.gadTotal, level: S.level, crisis: S.crisis,
