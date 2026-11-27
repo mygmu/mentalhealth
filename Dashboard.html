@@ -15,59 +15,129 @@
 body{margin:0;background:var(--mist);color:var(--tide);font:400 15px/1.55 'Figtree',system-ui,sans-serif}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--lagoon);outline-offset:2px}
-.wrap{max-width:1080px;margin:0 auto;padding:18px}
+.wrap{max-width:1180px;margin:0 auto;padding:18px}
 header{display:flex;align-items:center;gap:12px;margin-bottom:14px}
 h1{font:500 1.5rem/1.1 'Newsreader',Georgia,serif;margin:0}
+h2{font:500 1.15rem/1.2 'Newsreader',Georgia,serif;margin:0 0 8px}
 header p{margin:2px 0 0;color:var(--muted);font-size:.85rem}
 .btn{background:var(--tide);color:#fff;border:0;border-radius:9px;padding:9px 16px;font-weight:600;cursor:pointer}
 .btn:hover{background:var(--lagoon)}
 .btn.ghost{background:none;color:var(--tide);border:1.5px solid var(--tide)}
+.btn.ghost:hover{background:var(--tide);color:#fff}
+.btn.sm{padding:5px 10px;font-size:.82rem;border-radius:8px}
 .btn:disabled{opacity:.5;cursor:default}
 .logout{margin-left:auto}
-
-/* login */
 #login{max-width:400px;margin:8vh auto;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:26px}
 #login h1{margin-bottom:6px}
 #login p{color:var(--muted);margin:0 0 16px}
-.field{display:grid;gap:5px;margin-bottom:14px}
-.field label{font-weight:600;font-size:.9rem}
-input,select,textarea{border:1.5px solid var(--line);border-radius:9px;padding:9px 11px;background:#fff;width:100%}
-textarea{resize:vertical;min-height:52px}
+.field{display:grid;gap:5px;margin-bottom:12px}
+.field label{font-weight:600;font-size:.88rem}
+input,select,textarea{border:1.5px solid var(--line);border-radius:9px;padding:8px 10px;background:#fff;width:100%}
+textarea{resize:vertical;min-height:60px}
 .err{color:var(--coral);min-height:1.2em;font-size:.88rem;margin:4px 0 0}
-
-/* tabs */
-.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:16px;flex-wrap:wrap}
-.tab{background:none;border:0;border-bottom:3px solid transparent;padding:9px 14px;font-weight:600;color:var(--muted);cursor:pointer}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:12px;flex-wrap:wrap}
+.tab{background:none;border:0;border-bottom:3px solid transparent;padding:9px 13px;font-weight:600;color:var(--muted);cursor:pointer}
 .tab.on{color:var(--tide);border-color:var(--tide)}
-
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
-.stat{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px}
-.stat .n{font:500 1.7rem 'Newsreader',Georgia,serif;display:block}
-.stat .l{color:var(--muted);font-size:.82rem}
-
+.rangebar{display:flex;gap:10px;align-items:end;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:14px}
+.rangebar .field{margin:0}
+.rangebar input{width:150px}
+.presets{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:13px}
+.stat .n{font:500 1.65rem 'Newsreader',Georgia,serif;display:block;line-height:1.15}
+.stat .l{color:var(--muted);font-size:.8rem}
+.stat.warn{border-color:var(--amber);background:#FDF6E8}
+.stat.bad{border-color:var(--coral);background:#FBEFED}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px;margin-bottom:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:4px 0;overflow:auto}
-table{border-collapse:collapse;width:100%;font-size:.88rem}
-th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+table{border-collapse:collapse;width:100%;font-size:.87rem}
+th,td{text-align:left;padding:8px 11px;border-bottom:1px solid var(--line);vertical-align:top}
 th{background:#EEF4F5;position:sticky;top:0;font-weight:600;white-space:nowrap}
 tr:last-child td{border-bottom:0}
 .pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:.78rem;font-weight:600;white-space:nowrap}
 .p-URGENT{background:#FAE4E0;color:var(--coral)}
 .p-HIGH{background:#FAEEDA;color:var(--amber)}
 .p-ROUTINE,.p-ON\ REQUEST{background:#E1F0EE;color:var(--lagoon)}
+.t-Improving{background:#DDF0E8;color:var(--green)}
+.t-Steady{background:#E1F0EE;color:var(--lagoon)}
+.t-Worsening{background:#FAE4E0;color:var(--coral)}
+.t-New,.t-No\ scores{background:#EDF1F2;color:var(--muted)}
+.flag{background:#FAE4E0;color:var(--coral)}
 .lvl4{color:var(--coral);font-weight:700}.lvl3{color:var(--amber);font-weight:700}.lvl2{color:var(--lagoon);font-weight:600}.lvl1{color:var(--muted)}
 .yes{color:var(--coral);font-weight:700}
+.good{color:var(--green);font-weight:600}.bad{color:var(--coral);font-weight:600}
+.muted{color:var(--muted)}
+.small{font-size:.82rem}
 select.status,input.notes{padding:5px 7px;font-size:.85rem}
 input.notes{min-width:150px}
-.rowbtn{padding:5px 10px;font-size:.82rem}
-.muted{color:var(--muted)}
-.range{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-bottom:14px}
-.range .field{margin:0}
+.linkbtn{background:none;border:0;padding:0;color:var(--lagoon);font-weight:600;cursor:pointer;text-decoration:underline}
 .bars{display:grid;gap:6px;margin-top:6px}
-.bar{display:grid;grid-template-columns:120px 1fr 40px;gap:8px;align-items:center;font-size:.84rem}
-.bar .track{background:var(--mist);border-radius:6px;height:16px;overflow:hidden}
-.bar .fill{background:var(--lagoon);height:100%}
+.bar{display:grid;grid-template-columns:140px 1fr 46px;gap:8px;align-items:center;font-size:.84rem}
+.bar .track{background:var(--mist);border-radius:6px;height:15px;overflow:hidden}
+.bar .fill{background:var(--lagoon);height:100%;display:block}
 .note{background:#FAEEDA;border-left:4px solid var(--amber);border-radius:0 8px 8px 0;padding:10px 14px;margin:0 0 14px;font-size:.88rem}
 .loading{color:var(--muted);padding:20px;text-align:center}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px;align-items:end}
+.filters .field{margin:0;min-width:160px}
+details.how{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:14px;font-size:.88rem}
+details.how summary{cursor:pointer;font-weight:600}
+details.how li{margin:4px 0}
+.attn{display:grid;gap:8px}
+.attn .row{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff}
+svg text{font-family:'Figtree',system-ui,sans-serif}
+
+/* drawer */
+#veil{position:fixed;inset:0;background:rgba(23,53,63,.45);z-index:40}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--paper);z-index:41;box-shadow:-8px 0 30px rgba(0,0,0,.2);overflow:auto;padding:18px}
+#drawer .top{display:flex;align-items:start;gap:10px;margin-bottom:10px}
+#drawer .top h2{margin:0}
+.timeline{display:grid;gap:8px;margin:8px 0 14px}
+.tl{border-left:3px solid var(--glass);padding:2px 0 2px 10px;font-size:.86rem}
+.tl.act{border-color:var(--tide)}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:8px 0 12px}
+.kv div{background:#fff;border:1px solid var(--line);border-radius:9px;padding:7px 9px;font-size:.82rem}
+.kv b{display:block;font-size:1.05rem;font-family:'Newsreader',Georgia,serif;font-weight:500}
+.form2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form2 .full{grid-column:1/-1}
+.okmsg{color:var(--green);font-weight:600;font-size:.88rem;min-height:1.2em}
+
+/* report */
+.rpbar{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-bottom:10px}
+.rpbar .field{margin:0}
+.chk{display:flex;gap:8px;align-items:center;font-size:.88rem}
+.chk input{width:auto}
+#reportPaper{background:#fff;border:1px solid var(--line);border-radius:6px;padding:28px 32px;margin-top:12px}
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff}
+  body *{visibility:hidden}
+  #reportPaper,#reportPaper *{visibility:visible}
+  #reportPaper{position:absolute;left:0;top:0;width:100%;border:0;padding:0;margin:0}
+}
+</style>
+<style id="rpcss">
+.rp{color:#17353F;font:400 13px/1.55 'Figtree',Arial,sans-serif}
+.rp h1{font:500 24px/1.15 Georgia,serif;margin:0 0 4px}
+.rp h2{font:500 16px/1.2 Georgia,serif;margin:18px 0 6px;border-bottom:1px solid #C9DADC;padding-bottom:4px}
+.rp .sub{color:#4F676E;margin:0 0 10px}
+.rp ul{margin:6px 0 6px 18px;padding:0}
+.rp li{margin:3px 0}
+.rp table{border-collapse:collapse;width:100%;font-size:12px}
+.rp th,.rp td{text-align:left;padding:5px 8px;border-bottom:1px solid #C9DADC;vertical-align:top}
+.rp th{background:#EEF4F5;position:static}
+.rp .kp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}
+.rp .kp div{border:1px solid #C9DADC;border-radius:6px;padding:6px 8px}
+.rp .kp b{display:block;font:500 20px Georgia,serif}
+.rp .kp span{color:#4F676E;font-size:11px}
+.rp .b{display:grid;grid-template-columns:130px 1fr 40px;gap:6px;align-items:center;font-size:12px;margin:3px 0}
+.rp .b i{display:block;height:12px;background:#E8F0F1;border-radius:4px;overflow:hidden}
+.rp .b i u{display:block;height:100%;background:#2E7F86}
+.rp .foot{margin-top:18px;color:#4F676E;font-size:11px;border-top:1px solid #C9DADC;padding-top:8px}
+.rp .box{border:1px solid #C9DADC;border-radius:6px;padding:8px 10px;min-height:48px;white-space:pre-wrap}
+.rp .tag{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:600;background:#EDF1F2}
+.rp .tag.Improving{background:#DDF0E8;color:#0F6E56}.rp .tag.Worsening{background:#FAE4E0;color:#B5483D}.rp .tag.Steady{background:#E1F0EE;color:#2E7F86}
+.rp svg{max-width:100%;height:auto}
 </style>
 </head>
 <body>
@@ -90,13 +160,42 @@ input.notes{min-width:150px}
       <button class="btn ghost logout" id="logoutBtn" type="button">Lock</button>
     </header>
 
-    <div class="tabs" role="tablist">
-      <button class="tab on" id="tabReferrals" type="button">Referrals</button>
-      <button class="tab" id="tabSessions" type="button">Case records</button>
-      <button class="tab" id="tabReports" type="button">Reports</button>
+    <div class="tabs" role="tablist" id="tabs">
+      <button class="tab on" data-v="viewOverview" type="button">Overview</button>
+      <button class="tab" data-v="viewAttendees" type="button">Attendees</button>
+      <button class="tab" data-v="viewReferrals" type="button">Referrals</button>
+      <button class="tab" data-v="viewSessions" type="button">Case records</button>
+      <button class="tab" data-v="viewActions" type="button">Actions taken</button>
+      <button class="tab" data-v="viewReports" type="button">Reports</button>
     </div>
 
-    <section id="viewReferrals">
+    <div class="rangebar">
+      <div class="field"><label for="from">From</label><input id="from" type="date"></div>
+      <div class="field"><label for="to">To</label><input id="to" type="date"></div>
+      <button class="btn" id="applyRange" type="button">Apply</button>
+      <div class="presets" aria-label="Quick ranges">
+        <button class="btn ghost sm" data-days="7" type="button">7 days</button>
+        <button class="btn ghost sm" data-days="30" type="button">30 days</button>
+        <button class="btn ghost sm" data-days="90" type="button">90 days</button>
+        <button class="btn ghost sm" data-days="365" type="button">1 year</button>
+      </div>
+    </div>
+
+    <section id="viewOverview"><div id="overviewBody" class="loading">Loading…</div></section>
+
+    <section id="viewAttendees" hidden>
+      <div class="note">Progress compares a student's first and latest stress rating and needs a student ID. Anonymous sessions count in totals but cannot be followed over time.</div>
+      <div class="filters">
+        <div class="field"><label for="aq">Search ID or name</label><input id="aq" type="search" placeholder="Type to filter"></div>
+        <div class="field"><label for="af">Show</label>
+          <select id="af"><option value="all">All attendees</option><option value="follow">Needs follow-up</option><option value="Improving">Improving</option><option value="Steady">Steady</option><option value="Worsening">Worsening</option><option value="New">New (one session)</option><option value="repeat">Returning (2+ sessions)</option></select></div>
+        <div class="field"><label for="as">Sort by</label>
+          <select id="as"><option value="priority">Follow-up first</option><option value="recent">Most recent</option><option value="improve">Biggest improvement</option><option value="worse">Biggest increase in stress</option><option value="sessions">Most sessions</option><option value="risk">Highest risk level</option></select></div>
+      </div>
+      <div id="attendeesBody" class="loading">Loading…</div>
+    </section>
+
+    <section id="viewReferrals" hidden>
       <div class="note">Contact details are private. Share this screen only with authorised counselling staff.</div>
       <div id="referralsBody" class="loading">Loading…</div>
     </section>
@@ -106,31 +205,69 @@ input.notes{min-width:150px}
       <div id="sessionsBody" class="loading">Loading…</div>
     </section>
 
-    <section id="viewReports" hidden>
-      <div class="range">
-        <div class="field"><label for="from">From</label><input id="from" type="date"></div>
-        <div class="field"><label for="to">To</label><input id="to" type="date"></div>
-        <button class="btn" id="runReport" type="button">Generate</button>
-        <button class="btn ghost" id="downloadCsv" type="button" disabled>Download CSV</button>
+    <section id="viewActions" hidden>
+      <div class="filters">
+        <div class="field"><label for="actType">Action type</label><select id="actType"><option value="">All types</option></select></div>
+        <button class="btn ghost" id="actCsv" type="button">Download CSV</button>
       </div>
-      <div id="reportBody" class="loading">Choose a date range and generate a report.</div>
+      <div id="actionsBody" class="loading">Loading…</div>
+    </section>
+
+    <section id="viewReports" hidden>
+      <div class="card">
+        <div class="rpbar">
+          <div class="field"><label for="prepBy">Prepared by</label><input id="prepBy" placeholder="Your name and role"></div>
+          <label class="chk"><input type="checkbox" id="optNames"> Include student names and IDs</label>
+          <label class="chk"><input type="checkbox" id="optComments"> Include action comments</label>
+        </div>
+        <div class="field"><label for="reviewNote">Reviewer comments (printed at the end of the report)</label><textarea id="reviewNote" placeholder="Optional: observations, decisions, next steps for the committee"></textarea></div>
+        <p class="small muted" id="rpWarn" style="margin:0 0 10px">Default report is anonymous: IDs are masked and only counts and trends are shown. The date range above is used.</p>
+        <div class="rpbar" style="margin:0">
+          <button class="btn" id="runReport" type="button">Generate report</button>
+          <button class="btn ghost" id="printReport" type="button" disabled>Print / Save as PDF</button>
+          <button class="btn ghost" id="dlHtml" type="button" disabled>Download report (.html)</button>
+          <button class="btn ghost" id="dlSessions" type="button">Sessions CSV</button>
+          <button class="btn ghost" id="dlStudents" type="button">Attendee progress CSV</button>
+          <button class="btn ghost" id="dlActions" type="button">Actions CSV</button>
+        </div>
+        <p class="err" id="rpErr" role="alert"></p>
+      </div>
+      <div class="card">
+        <h2>Session reports</h2>
+        <p class="small muted" style="margin:0 0 8px">One PDF per finished student session. Reports are emailed to the counsellor automatically when a student did not feel better, risk was elevated, or they asked for contact. The date range above applies.</p>
+        <div id="sessionReportsBody" class="loading">Loading…</div>
+      </div>
+      <div id="reportPaper" class="rp" hidden></div>
     </section>
   </main>
 </div>
 
+<div id="veil" hidden></div>
+<aside id="drawer" role="dialog" aria-modal="true" aria-labelledby="drTitle" hidden></aside>
+
 <script>
 (function () {
   const $ = function (id) { return document.getElementById(id); };
-  const S = { code: '', data: null, csv: '' };
+  const S = { code: '', A: null, referrals: [], sessions: [], actions: [], types: [], staff: '', R: null, student: null, lastFocus: null };
+  const TYPES = ['Contacted student', 'Appointment booked', 'Counselling session held', 'Follow-up call or message', 'Referred externally', 'Wellbeing check-in', 'No response', 'Case closed', 'Other'];
+  const STATUSES = ['NEW', 'CONTACTED', 'APPOINTMENT BOOKED', 'CLOSED', 'UNREACHABLE'];
+  const COL = { tide: '#17353F', lagoon: '#2E7F86', glass: '#A9D3CF', coral: '#B5483D', amber: '#BA7517', green: '#0F6E56', line: '#C9DADC', muted: '#4F676E', mist: '#E8F0F1' };
 
   function run(fn) {
     const args = Array.prototype.slice.call(arguments, 1);
-    return new Promise(function (ok, no) {
-      google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn].apply(null, args);
-    });
+    return new Promise(function (ok, no) { google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn].apply(null, args); });
   }
-  function esc(v) { const d = document.createElement('div'); d.textContent = v == null ? '' : String(v); return d.innerHTML; }
+  function esc(v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
   function fmtDate(v) { if (!v) return ''; const d = new Date(v); return isNaN(d) ? String(v) : d.toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }); }
+  function fmtDay(v) { if (!v) return ''; const d = new Date(v); return isNaN(d) ? String(v) : d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }); }
+  function num(v, d) { return v == null || v === '' ? (d == null ? '–' : d) : v; }
+  function msg(e) { return (e && e.message ? e.message : String(e || 'Something went wrong.')).replace(/^Error:\s*/, ''); }
+  function ago(v) { const h = (Date.now() - new Date(v)) / 3600000; if (isNaN(h)) return ''; return h < 48 ? Math.max(1, Math.round(h)) + ' h' : Math.round(h / 24) + ' d'; }
+
+  ['overviewBody','attendeesBody','referralsBody','sessionsBody','actionsBody'].forEach(function (id) {
+    const el = $(id);
+    new MutationObserver(function () { el.classList.toggle('loading', !el.firstElementChild); }).observe(el, { childList: true });
+  });
 
   /* ---------- login ---------- */
   $('loginBtn').onclick = login;
@@ -142,146 +279,468 @@ input.notes{min-width:150px}
     run('dashAuth', code).then(function () {
       S.code = code; $('login').hidden = true; $('app').hidden = false; $('code').value = '';
       loadAll();
-    }).catch(function (e) {
-      $('loginBtn').disabled = false;
-      $('loginErr').textContent = (e && e.message ? e.message.replace(/^Error:\s*/, '') : 'Could not sign in.');
-    });
+    }).catch(function (e) { $('loginBtn').disabled = false; $('loginErr').textContent = msg(e) || 'Could not sign in.'; });
   }
-  $('logoutBtn').onclick = function () { S.code = ''; S.data = null; $('app').hidden = true; $('login').hidden = false; $('loginBtn').disabled = false; };
+  $('logoutBtn').onclick = function () {
+    S.code = ''; S.A = null; S.R = null; closeDrawer();
+    ['overviewBody', 'attendeesBody', 'referralsBody', 'sessionsBody', 'actionsBody'].forEach(function (i) { $(i).textContent = 'Loading…'; });
+    $('reportPaper').hidden = true; $('reportPaper').innerHTML = '';
+    $('app').hidden = true; $('login').hidden = false; $('loginBtn').disabled = false;
+  };
 
-  /* ---------- tabs ---------- */
-  const tabs = [['tabReferrals', 'viewReferrals'], ['tabSessions', 'viewSessions'], ['tabReports', 'viewReports']];
-  tabs.forEach(function (t) {
-    $(t[0]).onclick = function () {
-      tabs.forEach(function (x) { $(x[0]).classList.toggle('on', x[0] === t[0]); $(x[1]).hidden = x[1] !== t[1]; });
+  /* ---------- tabs and range ---------- */
+  const tabBtns = Array.prototype.slice.call(document.querySelectorAll('#tabs .tab'));
+  tabBtns.forEach(function (t) {
+    t.onclick = function () {
+      tabBtns.forEach(function (x) { x.classList.toggle('on', x === t); $(x.getAttribute('data-v')).hidden = x !== t; });
     };
   });
+  function setRange(days) {
+    const to = new Date(), from = new Date(); from.setDate(from.getDate() - days);
+    $('to').value = to.toISOString().slice(0, 10); $('from').value = from.toISOString().slice(0, 10);
+  }
+  setRange(30);
+  Array.prototype.forEach.call(document.querySelectorAll('.presets button'), function (b) {
+    b.onclick = function () { setRange(parseInt(b.getAttribute('data-days'), 10)); loadAnalytics(); };
+  });
+  $('applyRange').onclick = loadAnalytics;
 
-  /* ---------- load referrals + sessions ---------- */
-  function loadAll() {
-    $('referralsBody').textContent = 'Loading…'; $('sessionsBody').textContent = 'Loading…';
+  /* ---------- loading ---------- */
+  function loadAll() { loadAnalytics(); loadLists(); }
+  function loadAnalytics() {
+    $('overviewBody').textContent = 'Loading…'; $('attendeesBody').textContent = 'Loading…';
+    run('dashAnalytics', S.code, $('from').value, $('to').value).then(function (A) {
+      S.A = A; renderOverview(); renderAttendees();
+    }).catch(function (e) { $('overviewBody').textContent = msg(e); $('attendeesBody').textContent = msg(e); });
+    loadSessionReports();
+  }
+  function loadSessionReports() {
+    const body = $('sessionReportsBody'); if (!body) return;
+    body.textContent = 'Loading…';
+    run('dashReports', S.code, $('from').value, $('to').value).then(function (d) {
+      renderSessionReports(d.reports || []);
+    }).catch(function (e) { body.textContent = msg(e); });
+  }
+  function renderSessionReports(rows) {
+    const body = $('sessionReportsBody');
+    if (!rows.length) { body.innerHTML = '<p class="muted" style="padding:14px 0">No session reports in this period yet.</p>'; return; }
+    let h = '<div class="panel"><table><thead><tr><th>When</th><th>Student</th><th>Level</th><th>Stress<br>before→after</th><th>Felt better</th><th>Emailed</th><th></th></tr></thead><tbody>';
+    rows.forEach(function (r) {
+      const who = r.anonymous ? '<span class="muted">Anonymous</span>' : esc(r.name || r.studentId || '—');
+      h += '<tr><td>' + esc(fmtDate(r.ts)) + '</td><td>' + who + (r.anonymous ? '' : '<br><span class="muted small">' + esc(r.studentId || '') + '</span>') + '</td>' +
+        '<td class="lvl' + esc(r.level) + '">' + esc(r.level || '–') + (r.crisis ? ' <span class="yes">!</span>' : '') + '</td>' +
+        '<td>' + esc(r.before || '–') + ' → ' + esc(r.after || '–') + '</td>' +
+        '<td>' + (r.satisfied ? '<span class="good">Yes</span>' : '<span class="bad">Not clearly</span>') + '</td>' +
+        '<td>' + (r.emailed ? 'Yes' : '<span class="muted">No</span>') + '</td>' +
+        '<td>' + (r.fileId ? '<button class="btn ghost sm rpdl" data-id="' + esc(r.fileId) + '" type="button">Download PDF</button>' : '<span class="muted small">—</span>') + '</td></tr>';
+    });
+    body.innerHTML = h + '</tbody></table></div>';
+  }
+  function b64ToBlob(b64, mime) {
+    const bin = atob(b64), len = bin.length, bytes = new Uint8Array(len);
+    for (let i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+    return new Blob([bytes], { type: mime || 'application/octet-stream' });
+  }
+  if ($('sessionReportsBody')) $('sessionReportsBody').addEventListener('click', function (e) {
+    const b = e.target.closest('.rpdl'); if (!b) return;
+    const label = b.textContent; b.disabled = true; b.textContent = 'Preparing…';
+    run('dashReportPdf', S.code, b.getAttribute('data-id')).then(function (d) {
+      const a = document.createElement('a'); a.href = URL.createObjectURL(b64ToBlob(d.b64, d.mime)); a.download = d.name || 'calm-room-report.pdf';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    }).catch(function (er) { alert(msg(er)); }).then(function () { b.disabled = false; b.textContent = label; });
+  });
+  function loadLists() {
     run('dashLoad', S.code, 300).then(function (d) {
-      S.data = d; if (d.contactName) $('sub').textContent = 'Calm Room — ' + d.contactName;
-      renderReferrals(d.referrals || []); renderSessions(d.sessions || []);
-    }).catch(function (e) { $('referralsBody').textContent = (e && e.message) || 'Could not load data.'; });
+      S.referrals = d.referrals || []; S.sessions = d.sessions || [];
+      if (d.contactName) $('sub').textContent = 'Calm Room — ' + d.contactName;
+      return run('dashActions', S.code, 800);
+    }).then(function (a) {
+      S.actions = a.actions || []; S.types = a.types && a.types.length ? a.types : TYPES;
+      renderReferrals(); renderSessions(); renderActions();
+    }).catch(function (e) { $('referralsBody').textContent = msg(e) || 'Could not load data.'; });
   }
 
-  const STATUSES = ['NEW', 'CONTACTED', 'APPOINTMENT BOOKED', 'CLOSED', 'UNREACHABLE'];
-  function renderReferrals(rows) {
-    if (!rows.length) { $('referralsBody').innerHTML = '<p class="muted" style="padding:16px">No referral requests yet.</p>'; return; }
-    let html = '<div class="panel"><table><thead><tr>' +
-      '<th>When</th><th>Priority</th><th>Level</th><th>Name</th><th>Contact</th><th>Preferred</th><th>Reasons</th><th>Status</th><th>Notes</th><th></th>' +
-      '</tr></thead><tbody>';
-    rows.forEach(function (r, i) {
-      const pr = (r.Priority || 'ROUTINE');
-      html += '<tr data-session="' + esc(r.Session_ID) + '">' +
-        '<td>' + esc(fmtDate(r.Timestamp)) + '</td>' +
-        '<td><span class="pill p-' + esc(pr) + '">' + esc(pr) + '</span></td>' +
-        '<td class="lvl' + esc(r.Triage_Level) + '">' + esc(r.Triage_Level) + '</td>' +
-        '<td>' + esc(r.Name || '—') + '</td>' +
-        '<td>' + esc(r.Contact || '') + '</td>' +
-        '<td>' + esc(r.Preferred_Time || 'Any') + '</td>' +
-        '<td>' + esc(r.Reasons || '') + '</td>' +
-        '<td><select class="status" data-i="' + i + '">' + STATUSES.map(function (s) {
-          return '<option' + ((r.Status || 'NEW') === s ? ' selected' : '') + '>' + s + '</option>';
-        }).join('') + '</select></td>' +
-        '<td><input class="notes" data-i="' + i + '" value="' + esc(r.Follow_Up_Notes || '') + '" placeholder="Follow-up notes"></td>' +
-        '<td><button class="btn rowbtn" data-i="' + i + '" type="button">Save</button></td>' +
-        '</tr>';
-    });
-    html += '</tbody></table></div>';
-    $('referralsBody').innerHTML = html;
-    $('referralsBody').querySelectorAll('button.rowbtn').forEach(function (b) {
-      b.onclick = function () {
-        const i = b.getAttribute('data-i'), tr = b.closest('tr');
-        const status = $('referralsBody').querySelector('select.status[data-i="' + i + '"]').value;
-        const notes = $('referralsBody').querySelector('input.notes[data-i="' + i + '"]').value;
-        b.disabled = true; b.textContent = 'Saving…';
-        run('dashUpdateReferral', S.code, { sessionId: tr.getAttribute('data-session'), status: status, notes: notes })
-          .then(function () { b.textContent = 'Saved'; setTimeout(function () { b.disabled = false; b.textContent = 'Save'; }, 1200); })
-          .catch(function (e) { b.disabled = false; b.textContent = 'Retry'; alert((e && e.message) || 'Could not save.'); });
-      };
-    });
+  /* ---------- small chart helpers (inline hex colours so they also work in the downloaded report) ---------- */
+  function hbars(items, color, max) {
+    max = max || Math.max.apply(null, [1].concat(items.map(function (i) { return i.value; })));
+    return '<div class="bars">' + items.map(function (i) {
+      const pct = Math.round(i.value / max * 100);
+      return '<div class="bar"><span>' + esc(i.label) + '</span><span class="track"><span class="fill" style="width:' + pct + '%;background:' + (i.color || color || COL.lagoon) + '"></span></span><span>' + esc(i.text != null ? i.text : i.value) + '</span></div>';
+    }).join('') + '</div>';
   }
+  function rbars(items, color) {
+    const max = Math.max.apply(null, [1].concat(items.map(function (i) { return i.value; })));
+    return items.map(function (i) {
+      return '<div class="b"><span>' + esc(i.label) + '</span><i><u style="width:' + Math.round(i.value / max * 100) + '%;background:' + (i.color || color || COL.lagoon) + '"></u></i><span>' + esc(i.text != null ? i.text : i.value) + '</span></div>';
+    }).join('');
+  }
+  function dailySvg(daily) {
+    if (!daily || !daily.length) return '<p class="muted small">No sessions in this period.</p>';
+    const W = 640, H = 150, pl = 28, pb = 22, pt = 8, n = daily.length;
+    const max = Math.max.apply(null, [1].concat(daily.map(function (d) { return d.n; })));
+    const bw = (W - pl) / n;
+    let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Sessions per day"><line x1="' + pl + '" y1="' + (H - pb) + '" x2="' + W + '" y2="' + (H - pb) + '" stroke="' + COL.line + '"/>';
+    s += '<text x="2" y="' + (pt + 8) + '" font-size="10" fill="' + COL.muted + '">' + max + '</text><text x="2" y="' + (H - pb) + '" font-size="10" fill="' + COL.muted + '">0</text>';
+    daily.forEach(function (d, i) {
+      const h = (H - pb - pt) * d.n / max;
+      s += '<rect x="' + (pl + i * bw + 0.5).toFixed(1) + '" y="' + (H - pb - h).toFixed(1) + '" width="' + Math.max(1, bw - 1.5).toFixed(1) + '" height="' + h.toFixed(1) + '" fill="' + COL.lagoon + '" rx="1.5"><title>' + esc(d.d) + ': ' + d.n + ' session(s)' + (d.drop != null ? ', avg reduction ' + d.drop : '') + '</title></rect>';
+    });
+    s += '<text x="' + pl + '" y="' + (H - 6) + '" font-size="10" fill="' + COL.muted + '">' + esc(daily[0].d) + '</text><text x="' + W + '" y="' + (H - 6) + '" font-size="10" text-anchor="end" fill="' + COL.muted + '">' + esc(daily[n - 1].d) + '</text></svg>';
+    return s;
+  }
+  function labelBars(arr, labels, color) {
+    const W = 320, H = 96, pb = 16, n = arr.length, max = Math.max.apply(null, [1].concat(arr)), bw = W / n;
+    let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img">';
+    arr.forEach(function (v, i) {
+      const h = (H - pb - 4) * v / max;
+      s += '<rect x="' + (i * bw + 1).toFixed(1) + '" y="' + (H - pb - h).toFixed(1) + '" width="' + (bw - 2).toFixed(1) + '" height="' + h.toFixed(1) + '" fill="' + color + '" rx="2"><title>' + esc(labels[i]) + ': ' + v + '</title></rect>';
+      if (labels[i] !== '') s += '<text x="' + (i * bw + bw / 2).toFixed(1) + '" y="' + (H - 3) + '" font-size="9" text-anchor="middle" fill="' + COL.muted + '">' + esc(labels[i]) + '</text>';
+    });
+    return s + '</svg>';
+  }
+  function spark(series) {
+    if (!series || series.length < 2) return '<span class="muted small">–</span>';
+    const W = 74, H = 22, n = series.length;
+    const pts = series.map(function (v, i) { return (i * (W - 4) / (n - 1) + 2).toFixed(1) + ',' + (H - 2 - (v - 1) / 9 * (H - 4)).toFixed(1); }).join(' ');
+    const better = series[n - 1] < series[0], c = better ? COL.green : series[n - 1] > series[0] ? COL.coral : COL.lagoon;
+    return '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" aria-label="Stress trend"><polyline points="' + pts + '" fill="none" stroke="' + c + '" stroke-width="2" stroke-linejoin="round"/></svg>';
+  }
+  function lineSvg(sessions) {
+    const pts = sessions.filter(function (s) { return s.before || s.after; });
+    if (!pts.length) return '<p class="muted small">No stress ratings recorded yet.</p>';
+    const W = 500, H = 170, pl = 26, pr = 10, pt = 10, pb = 26, n = pts.length;
+    const X = function (i) { return n === 1 ? (pl + W - pr) / 2 : pl + i * (W - pl - pr) / (n - 1); };
+    const Y = function (v) { return pt + (10 - v) / 9 * (H - pt - pb); };
+    let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Stress before and after each session">';
+    [1, 5, 10].forEach(function (v) { s += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="' + COL.line + '" stroke-dasharray="3 3"/><text x="2" y="' + (Y(v) + 3) + '" font-size="10" fill="' + COL.muted + '">' + v + '</text>'; });
+    ['before', 'after'].forEach(function (k) {
+      const c = k === 'before' ? COL.coral : COL.green; let path = '';
+      pts.forEach(function (p, i) { if (p[k]) path += (path ? ' L' : 'M') + X(i).toFixed(1) + ' ' + Y(p[k]).toFixed(1); });
+      s += '<path d="' + path + '" fill="none" stroke="' + c + '" stroke-width="2"/>';
+      pts.forEach(function (p, i) { if (p[k]) s += '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(p[k]).toFixed(1) + '" r="3.5" fill="' + c + '"><title>' + esc(fmtDay(p.ts)) + ' ' + k + ': ' + p[k] + '</title></circle>'; });
+    });
+    pts.forEach(function (p, i) { if (n <= 8 || i % Math.ceil(n / 8) === 0) s += '<text x="' + X(i).toFixed(1) + '" y="' + (H - 8) + '" font-size="9" text-anchor="middle" fill="' + COL.muted + '">' + esc(new Date(p.ts).toLocaleDateString('en-GB', { day: '2-digit', month: 'short' })) + '</text>'; });
+    s += '<circle cx="' + (W - 120) + '" cy="8" r="4" fill="' + COL.coral + '"/><text x="' + (W - 112) + '" y="11" font-size="10" fill="' + COL.muted + '">before</text><circle cx="' + (W - 60) + '" cy="8" r="4" fill="' + COL.green + '"/><text x="' + (W - 52) + '" y="11" font-size="10" fill="' + COL.muted + '">after</text></svg>';
+    return s;
+  }
+  function trendPill(t) { return '<span class="pill t-' + esc(t) + '">' + esc(t) + '</span>'; }
+  function changeText(c) { if (c == null) return '<span class="muted">–</span>'; if (c <= -1) return '<span class="good">▼ ' + Math.abs(c) + '</span>'; if (c >= 1) return '<span class="bad">▲ ' + c + '</span>'; return '<span class="muted">● ' + c + '</span>'; }
 
-  function renderSessions(rows) {
-    if (!rows.length) { $('sessionsBody').innerHTML = '<p class="muted" style="padding:16px">No sessions recorded yet.</p>'; return; }
-    let html = '<div class="panel"><table><thead><tr>' +
-      '<th>When</th><th>Student</th><th>Level</th><th>Stress<br>before→after</th><th>Main concern</th><th>Exercise</th><th>Referral</th><th>Crisis</th>' +
-      '</tr></thead><tbody>';
+  /* ---------- overview ---------- */
+  function renderOverview() {
+    const A = S.A, k = A.kpi;
+    if (!k.sessions) { $('overviewBody').innerHTML = '<p class="muted" style="padding:16px">No sessions in this period. Try a longer date range.</p>'; return; }
+    const st = function (n, l, cls) { return '<div class="stat' + (cls ? ' ' + cls : '') + '"><span class="n">' + n + '</span><span class="l">' + l + '</span></div>'; };
+    let h = '<div class="cards">' +
+      st(k.sessions, 'Sessions') + st(k.students, 'Identified students') +
+      st(num(k.avgBefore) + ' → ' + num(k.avgAfter), 'Avg stress before → after (of 10)') +
+      st(k.avgDrop == null ? '–' : (k.avgDrop > 0 ? '−' : '') + Math.abs(k.avgDrop), 'Avg reduction' + (k.improvedPct != null ? ' · ' + k.improvedPct + '% improved' : '')) +
+      st(A.progress.repeatUsers, 'Returning students') +
+      st(k.referralsRequested, 'Referrals requested') +
+      st(k.crisis, 'Crisis flags', k.crisis ? 'bad' : '') +
+      st(k.followUp, 'Need follow-up', k.followUp ? 'warn' : '') +
+      st(k.overdue, 'Referrals overdue (' + A.funnel.slaHours + ' h)', k.overdue ? 'bad' : '') +
+      st(k.actions, 'Actions logged') + '</div>';
+
+    h += '<div class="card" style="margin-bottom:14px"><h2>Summary</h2><ul style="margin:0 0 0 18px;padding:0">' + A.narrative.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
+
+    const need = A.students.filter(function (s) { return s.needsFollowUp; }).slice(0, 6);
+    if (need.length) {
+      h += '<div class="card" style="margin-bottom:14px"><h2>Needs attention</h2><div class="attn">' + need.map(function (s) {
+        return '<div class="row"><div><strong>' + esc(s.name || s.id) + '</strong> <span class="muted small">' + esc(s.id) + '</span><br><span class="small">' + esc(s.reasons) + ' · last seen ' + esc(fmtDay(s.lastSeen)) + '</span></div>' +
+          '<button class="btn sm" data-open="' + esc(s.id) + '" type="button">Open</button></div>';
+      }).join('') + '</div></div>';
+    }
+
+    h += '<div class="grid2"><div class="card"><h2>Sessions per day</h2>' + dailySvg(A.daily) + '</div>' +
+      '<div class="card"><h2>Triage level</h2>' + hbars([1, 2, 3, 4].map(function (l) { return { label: ['Level 1 mild', 'Level 2 moderate', 'Level 3 priority', 'Level 4 urgent'][l - 1], value: A.byLevel[l], color: [COL.glass, COL.lagoon, COL.amber, COL.coral][l - 1] }; })) + '</div></div>';
+
+    const t = A.progress.trends;
+    h += '<div class="grid2"><div class="card"><h2>Attendee progress</h2><p class="muted small" style="margin:0">First versus latest stress rating, for identified students seen in this period.</p>' +
+      hbars([{ label: 'Improving', value: t.Improving, color: COL.green }, { label: 'Steady', value: t.Steady, color: COL.lagoon }, { label: 'Worsening', value: t.Worsening, color: COL.coral }, { label: 'New (one session)', value: t.New, color: COL.glass }, { label: 'No scores', value: t['No scores'], color: COL.line }]) + '</div>' +
+      '<div class="card"><h2>Most common concerns</h2>' + hbars(A.concerns.map(function (c) { return { label: c.label, value: c.n }; })) + '</div></div>';
+
+    h += '<div class="grid2"><div class="card"><h2>What worked: stress change by exercise</h2>' + exerciseTable(A.exercises) + '</div>' +
+      '<div class="card"><h2>Referral follow-up</h2>' + funnelHtml(A) + '</div></div>';
+
+    h += '<div class="grid2"><div class="card"><h2>Busiest hours</h2>' + labelBars(A.byHour, A.byHour.map(function (_, i) { return i % 6 === 0 ? String(i) : ''; }), COL.lagoon) + '</div>' +
+      '<div class="card"><h2>Busiest days</h2>' + labelBars(A.byWeekday, ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], COL.tide) + '</div></div>';
+
+    const sc = A.screening;
+    if (sc.phqN || sc.gadN) h += '<div class="card"><h2>Screening</h2><p style="margin:0">PHQ-9 completed ' + sc.phqN + ' times, ' + sc.phqHigh + ' at or above ' + sc.phqCut + '. GAD-7 completed ' + sc.gadN + ' times, ' + sc.gadHigh + ' at or above ' + sc.gadCut + '. Screening scores indicate who may need a conversation; they are not diagnoses.</p></div>';
+
+    h += '<details class="how"><summary>How these numbers are calculated</summary><ul>' +
+      '<li><b>Reduction</b> = stress before minus stress after, only for sessions with both ratings (self-reported, 1 to 10). It shows short-term relief, not recovery.</li>' +
+      '<li><b>Progress trend</b> compares the first and latest <i>before</i> rating: Improving if it fell by 1 or more, Worsening if it rose by 1 or more, otherwise Steady. One session = New.</li>' +
+      '<li><b>Needs follow-up</b> = latest triage level 3 or 4, a crisis flag, a referral request or rising stress, <i>and</i> no counsellor action logged since the latest session (seen in the last 30 days).</li>' +
+      '<li><b>Overdue referral</b> = status still NEW, no action logged, older than the configured target (DASH_SLA_HOURS, default 48 hours).</li>' +
+      '<li>Exercise results with fewer than 5 rated sessions are shown in grey and should not be relied on.</li></ul></details>';
+    $('overviewBody').innerHTML = h;
+  }
+  function exerciseTable(ex) {
+    if (!ex.length) return '<p class="muted small">No exercises recorded in this period.</p>';
+    const max = Math.max.apply(null, [1].concat(ex.map(function (e) { return Math.abs(e.avgDrop || 0); })));
+    return '<table><thead><tr><th>Exercise</th><th>Uses</th><th>Rated</th><th>Avg change</th></tr></thead><tbody>' + ex.map(function (e) {
+      const weak = e.nDrop < 5, d = e.avgDrop;
+      return '<tr' + (weak ? ' style="color:' + COL.muted + '"' : '') + '><td>' + esc(e.label) + '</td><td>' + e.n + '</td><td>' + e.nDrop + '</td><td>' +
+        (d == null ? '–' : '<span style="display:inline-block;height:9px;border-radius:4px;vertical-align:middle;margin-right:6px;width:' + Math.round(Math.abs(d) / max * 60) + 'px;background:' + (d > 0 ? COL.green : COL.coral) + '"></span>' + (d > 0 ? '−' : d < 0 ? '+' : '') + Math.abs(d)) + '</td></tr>';
+    }).join('') + '</tbody></table>';
+  }
+  function funnelHtml(A) {
+    const f = A.funnel;
+    if (!f.total) return '<p class="muted small">No referrals in this period.</p>';
+    const cols = { NEW: COL.coral, CONTACTED: COL.amber, 'APPOINTMENT BOOKED': COL.lagoon, CLOSED: COL.green, UNREACHABLE: COL.muted };
+    return hbars(Object.keys(f.byStatus).map(function (s) { return { label: s, value: f.byStatus[s], color: cols[s] }; })) +
+      '<p class="small" style="margin:10px 0 0">' + f.withAction + ' of ' + f.total + ' have a logged action' + (f.medianHoursToAction != null ? ' · median ' + f.medianHoursToAction + ' h to first action' : '') + (f.overdue ? ' · <span class="bad">' + f.overdue + ' overdue</span>' : '') + '</p>';
+  }
+  $('overviewBody').addEventListener('click', function (e) { const b = e.target.closest('[data-open]'); if (b) openStudent(b.getAttribute('data-open')); });
+
+  /* ---------- attendees ---------- */
+  ['aq', 'af', 'as'].forEach(function (i) { $(i).addEventListener('input', renderAttendees); $(i).addEventListener('change', renderAttendees); });
+  function renderAttendees() {
+    if (!S.A) return;
+    const q = $('aq').value.trim().toLowerCase(), f = $('af').value, so = $('as').value;
+    let rows = S.A.students.filter(function (s) {
+      if (q && (s.id + ' ' + (s.name || '')).toLowerCase().indexOf(q) < 0) return false;
+      if (f === 'follow') return s.needsFollowUp;
+      if (f === 'repeat') return s.sessions >= 2;
+      if (f !== 'all') return s.trend === f;
+      return true;
+    });
+    const by = {
+      recent: function (a, b) { return new Date(b.lastSeen) - new Date(a.lastSeen); },
+      improve: function (a, b) { return (a.change == null) - (b.change == null) || a.change - b.change; },
+      worse: function (a, b) { return (a.change == null) - (b.change == null) || b.change - a.change; },
+      sessions: function (a, b) { return b.sessions - a.sessions; },
+      risk: function (a, b) { return b.maxLevel - a.maxLevel || b.sessions - a.sessions; }
+    };
+    if (by[so]) rows = rows.slice().sort(by[so]);
+    if (!rows.length) { $('attendeesBody').innerHTML = '<p class="muted" style="padding:16px">No attendees match.</p>'; return; }
+    let h = '<p class="muted small" style="margin:0 0 6px">' + rows.length + ' attendee' + (rows.length === 1 ? '' : 's') + '</p><div class="panel"><table><thead><tr><th>Student</th><th>Sessions</th><th>Stress trend</th><th>First → latest</th><th>Change</th><th>Progress</th><th>Latest level</th><th>Last seen</th><th>Actions</th><th></th></tr></thead><tbody>';
     rows.forEach(function (s) {
-      const before = s.Stress_Score_Before || '–', after = s.Stress_Score_After || '–';
-      const who = s.Student_Name ? esc(s.Student_Name) : (s.Student_ID && s.Student_ID !== 'Anonymous' ? esc(s.Student_ID) : '<span class="muted">Anonymous</span>');
-      html += '<tr>' +
-        '<td>' + esc(fmtDate(s.Timestamp)) + '</td>' +
-        '<td>' + who + '</td>' +
-        '<td class="lvl' + esc(s.Triage_Level) + '">' + esc(s.Triage_Level || '') + '</td>' +
-        '<td>' + esc(before) + ' → ' + esc(after) + '</td>' +
-        '<td>' + esc(s.Root_Cause_Summary || '') + '</td>' +
-        '<td>' + esc(s.Exercise_Completed || '') + '</td>' +
-        '<td>' + (String(s.Referral_Requested).toUpperCase() === 'YES' ? 'Yes' : '') + '</td>' +
-        '<td>' + (String(s.Crisis_Flag).toUpperCase() === 'YES' ? '<span class="yes">YES</span>' : '') + '</td>' +
-        '</tr>';
+      h += '<tr><td><button class="linkbtn" data-open="' + esc(s.id) + '" type="button">' + esc(s.name || s.id) + '</button>' + (s.name ? '<br><span class="muted small">' + esc(s.id) + '</span>' : '') + '</td>' +
+        '<td>' + s.sessions + '</td><td>' + spark(s.series) + '</td><td>' + num(s.firstBefore) + ' → ' + num(s.lastBefore) + '</td><td>' + changeText(s.change) + '</td><td>' + trendPill(s.trend) + '</td>' +
+        '<td class="lvl' + s.latestLevel + '">' + (s.latestLevel || '–') + (s.crisisEver ? ' <span class="yes" title="Crisis flag recorded">!</span>' : '') + '</td>' +
+        '<td>' + esc(fmtDay(s.lastSeen)) + '<br><span class="muted small">' + s.daysSince + ' d ago</span></td>' +
+        '<td>' + s.actions + '</td><td>' + (s.needsFollowUp ? '<span class="pill flag" title="' + esc(s.reasons) + '">Follow up</span>' : '') + '</td></tr>';
     });
-    html += '</tbody></table></div>';
-    $('sessionsBody').innerHTML = html;
+    $('attendeesBody').innerHTML = h + '</tbody></table></div>';
+  }
+  $('attendeesBody').addEventListener('click', function (e) { const b = e.target.closest('[data-open]'); if (b) openStudent(b.getAttribute('data-open')); });
+
+  /* ---------- referrals ---------- */
+  function actionCountFor(sessionId) { return S.actions.filter(function (a) { return String(a.Session_ID) === String(sessionId); }).length; }
+  function renderReferrals() {
+    const rows = S.referrals;
+    if (!rows.length) { $('referralsBody').innerHTML = '<p class="muted" style="padding:16px">No referral requests yet.</p>'; return; }
+    let html = '<div class="panel"><table><thead><tr><th>When</th><th>Priority</th><th>Level</th><th>Name</th><th>Contact</th><th>Preferred</th><th>Reasons</th><th>Status</th><th>Notes</th><th>Actions</th><th></th></tr></thead><tbody>';
+    rows.forEach(function (r, i) {
+      const pr = r.Priority || 'ROUTINE', n = actionCountFor(r.Session_ID), st = r.Status || 'NEW';
+      const late = st === 'NEW' && !n && (Date.now() - new Date(r.Timestamp)) / 3600000 > ((S.A && S.A.funnel.slaHours) || 48);
+      html += '<tr data-session="' + esc(r.Session_ID) + '" data-student="' + esc(r.Student_ID || '') + '">' +
+        '<td>' + esc(fmtDate(r.Timestamp)) + '<br><span class="muted small">' + esc(ago(r.Timestamp)) + ' ago</span>' + (late ? '<br><span class="pill flag">Overdue</span>' : '') + '</td>' +
+        '<td><span class="pill p-' + esc(pr) + '">' + esc(pr) + '</span></td><td class="lvl' + esc(r.Triage_Level) + '">' + esc(r.Triage_Level) + '</td>' +
+        '<td>' + esc(r.Name || '—') + '</td><td>' + esc(r.Contact || '') + '</td><td>' + esc(r.Preferred_Time || 'Any') + '</td><td>' + esc(r.Reasons || '') + '</td>' +
+        '<td><select class="status" data-i="' + i + '" aria-label="Status">' + STATUSES.map(function (s) { return '<option' + (st === s ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select></td>' +
+        '<td><input class="notes" data-i="' + i + '" value="' + esc(r.Follow_Up_Notes || '') + '" placeholder="Follow-up notes" aria-label="Follow-up notes"></td>' +
+        '<td>' + n + '</td><td style="white-space:nowrap"><button class="btn sm save" data-i="' + i + '" type="button">Save</button> <button class="btn ghost sm logact" type="button">Log action</button></td></tr>';
+    });
+    $('referralsBody').innerHTML = html + '</tbody></table></div>';
+  }
+  $('referralsBody').addEventListener('click', function (e) {
+    const tr = e.target.closest('tr[data-session]'); if (!tr) return;
+    const sid = tr.getAttribute('data-session'), stu = tr.getAttribute('data-student');
+    if (e.target.closest('.save')) {
+      const b = e.target.closest('.save');
+      b.disabled = true; b.textContent = 'Saving…';
+      run('dashUpdateReferral', S.code, { sessionId: sid, status: tr.querySelector('select.status').value, notes: tr.querySelector('input.notes').value })
+        .then(function () { b.textContent = 'Saved'; setTimeout(function () { b.disabled = false; b.textContent = 'Save'; }, 1200); loadAnalytics(); })
+        .catch(function (er) { b.disabled = false; b.textContent = 'Retry'; alert(msg(er)); });
+    } else if (e.target.closest('.logact')) {
+      if (stu && stu.toLowerCase() !== 'anonymous') openStudent(stu, sid); else openCase(sid);
+    }
+  });
+
+  /* ---------- case records ---------- */
+  function renderSessions() {
+    const rows = S.sessions;
+    if (!rows.length) { $('sessionsBody').innerHTML = '<p class="muted" style="padding:16px">No sessions recorded yet.</p>'; return; }
+    let html = '<div class="panel"><table><thead><tr><th>When</th><th>Student</th><th>Level</th><th>Stress<br>before→after</th><th>Main concern</th><th>Exercise</th><th>Referral</th><th>Crisis</th></tr></thead><tbody>';
+    rows.forEach(function (s) {
+      const id = s.Student_ID && String(s.Student_ID).toLowerCase() !== 'anonymous' ? s.Student_ID : '';
+      const who = id ? '<button class="linkbtn" data-open="' + esc(id) + '" type="button">' + esc(s.Student_Name || id) + '</button>' : '<span class="muted">Anonymous</span>';
+      html += '<tr><td>' + esc(fmtDate(s.Timestamp)) + '</td><td>' + who + '</td><td class="lvl' + esc(s.Triage_Level) + '">' + esc(s.Triage_Level || '') + '</td><td>' + esc(s.Stress_Score_Before || '–') + ' → ' + esc(s.Stress_Score_After || '–') + '</td>' +
+        '<td>' + esc(s.Root_Cause_Summary || '') + '</td><td>' + esc(s.Exercise_Completed || '') + '</td><td>' + (String(s.Referral_Requested).toUpperCase() === 'YES' ? 'Yes' : '') + '</td><td>' + (String(s.Crisis_Flag).toUpperCase() === 'YES' ? '<span class="yes">YES</span>' : '') + '</td></tr>';
+    });
+    $('sessionsBody').innerHTML = html + '</tbody></table></div>';
+  }
+  $('sessionsBody').addEventListener('click', function (e) { const b = e.target.closest('[data-open]'); if (b) openStudent(b.getAttribute('data-open')); });
+
+  /* ---------- actions taken ---------- */
+  $('actType').addEventListener('change', renderActions);
+  function renderActions() {
+    const sel = $('actType'), cur = sel.value;
+    if (sel.options.length <= 1) (S.types.length ? S.types : TYPES).forEach(function (t) { const o = document.createElement('option'); o.value = t; o.textContent = t; sel.appendChild(o); });
+    sel.value = cur;
+    const rows = S.actions.filter(function (a) { return !sel.value || a.Action_Type === sel.value; });
+    if (!rows.length) { $('actionsBody').innerHTML = '<p class="muted" style="padding:16px">No actions logged yet. Open an attendee or a referral and choose Log action.</p>'; return; }
+    let h = '<div class="panel"><table><thead><tr><th>When</th><th>Student / case</th><th>Staff</th><th>Action</th><th>Comment</th><th>Outcome</th><th>Next step</th><th>Due</th></tr></thead><tbody>';
+    rows.forEach(function (a) {
+      const sid = a.Student_ID ? '<button class="linkbtn" data-open="' + esc(a.Student_ID) + '" type="button">' + esc(a.Student_ID) + '</button>' : '<span class="muted small">' + esc(a.Session_ID || '') + '</span>';
+      h += '<tr><td>' + esc(fmtDate(a.Timestamp)) + '</td><td>' + sid + '</td><td>' + esc(a.Staff) + '</td><td>' + esc(a.Action_Type) + '</td><td>' + esc(a.Comment) + '</td><td>' + esc(a.Outcome || '') + '</td><td>' + esc(a.Next_Step || '') + '</td><td>' + esc(a.Due_Date ? fmtDay(a.Due_Date) : '') + '</td></tr>';
+    });
+    $('actionsBody').innerHTML = h + '</tbody></table></div>';
+  }
+  $('actionsBody').addEventListener('click', function (e) { const b = e.target.closest('[data-open]'); if (b) openStudent(b.getAttribute('data-open')); });
+  $('actCsv').onclick = function () { exportCsv('actions'); };
+
+  /* ---------- drawer: attendee timeline and action form ---------- */
+  function openDrawer(html) {
+    S.lastFocus = document.activeElement;
+    $('drawer').innerHTML = html; $('drawer').hidden = false; $('veil').hidden = false;
+    const c = $('drawer').querySelector('#drClose'); if (c) c.focus();
+  }
+  function closeDrawer() { $('drawer').hidden = true; $('veil').hidden = true; S.student = null; if (S.lastFocus && S.lastFocus.focus) { try { S.lastFocus.focus(); } catch (e) {} } }
+  $('veil').onclick = closeDrawer;
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('drawer').hidden) closeDrawer(); });
+
+  function openStudent(id, sessionId) {
+    openDrawer('<div class="top"><h2 id="drTitle">Loading…</h2><button class="btn ghost sm" id="drClose" type="button" style="margin-left:auto">Close</button></div><p class="muted">Loading timeline…</p>');
+    $('drawer').querySelector('#drClose').onclick = closeDrawer;
+    run('dashStudent', S.code, id).then(function (d) { S.student = d; renderStudent(d, sessionId); }).catch(function (e) {
+      $('drawer').innerHTML = '<div class="top"><h2 id="drTitle">Attendee</h2><button class="btn ghost sm" id="drClose" type="button" style="margin-left:auto">Close</button></div><p class="err">' + esc(msg(e)) + '</p>';
+      $('drawer').querySelector('#drClose').onclick = closeDrawer;
+    });
+  }
+  function openCase(sessionId) {
+    const ref = S.referrals.filter(function (r) { return String(r.Session_ID) === String(sessionId); })[0] || {};
+    const acts = S.actions.filter(function (a) { return String(a.Session_ID) === String(sessionId); });
+    S.student = { id: '', name: ref.Name || 'Anonymous case', contact: ref.Contact || '', sessions: [], actions: acts.map(function (a) { return a; }), referrals: ref.Session_ID ? [ref] : [], types: S.types };
+    renderStudent(S.student, sessionId);
+  }
+  function renderStudent(d, sessionId) {
+    const ss = d.sessions, last = ss[ss.length - 1] || {};
+    const befores = ss.map(function (s) { return s.before; }).filter(Boolean);
+    const drops = ss.filter(function (s) { return s.before && s.after; }).map(function (s) { return s.before - s.after; });
+    const avgDrop = drops.length ? Math.round(drops.reduce(function (a, b) { return a + b; }, 0) / drops.length * 10) / 10 : null;
+    const change = befores.length >= 2 ? befores[befores.length - 1] - befores[0] : null;
+    const trend = ss.length < 2 ? 'New' : change == null ? 'No scores' : change <= -1 ? 'Improving' : change >= 1 ? 'Worsening' : 'Steady';
+    const refs = d.referrals || [];
+    let h = '<div class="top"><div><h2 id="drTitle">' + esc(d.name || d.id || 'Case') + '</h2><span class="muted small">' + esc(d.id) + (d.contact ? ' · ' + esc(d.contact) : '') + '</span></div><button class="btn ghost sm" id="drClose" type="button" style="margin-left:auto">Close</button></div>';
+    if (ss.length) {
+      h += '<div class="kv"><div>Sessions<b>' + ss.length + '</b></div><div>Progress<b style="font-size:.95rem">' + trendPill(trend) + '</b></div><div>First → latest<b>' + num(befores[0]) + ' → ' + num(befores[befores.length - 1]) + '</b></div><div>Avg reduction<b>' + (avgDrop == null ? '–' : avgDrop) + '</b></div>' +
+        '<div>Latest level<b class="lvl' + (last.level || 0) + '">' + num(last.level) + '</b></div><div>PHQ-9 / GAD-7<b>' + num(last.phq) + ' / ' + num(last.gad) + '</b></div></div>';
+      h += '<h2>Stress over time</h2>' + lineSvg(ss);
+      h += '<h2 style="margin-top:12px">Session timeline</h2><div class="timeline">' + ss.slice().reverse().map(function (s) {
+        return '<div class="tl"><strong>' + esc(fmtDate(s.ts)) + '</strong> · level <span class="lvl' + (s.level || 0) + '">' + num(s.level) + '</span>' + (s.crisis ? ' <span class="yes">crisis flag</span>' : '') + '<br>' +
+          esc(s.emotion || '') + (s.before ? ' · stress ' + s.before + ' → ' + num(s.after) : '') + (s.exercise ? ' · ' + esc(s.exercise) : '') + (s.summary ? '<br><span class="muted">' + esc(s.summary) + '</span>' : '') + '</div>';
+      }).join('') + '</div>';
+    }
+    h += '<h2>Actions taken</h2><div class="timeline">' + ((d.actions || []).length ? d.actions.map(function (a) {
+      return '<div class="tl act"><strong>' + esc(fmtDate(a.Timestamp)) + '</strong> · ' + esc(a.Staff) + ' · ' + esc(a.Action_Type) + '<br>' + esc(a.Comment) +
+        (a.Outcome ? '<br><span class="muted">Outcome: ' + esc(a.Outcome) + '</span>' : '') + (a.Next_Step ? '<br><span class="muted">Next: ' + esc(a.Next_Step) + (a.Due_Date ? ' (due ' + esc(fmtDay(a.Due_Date)) + ')' : '') + '</span>' : '') + '</div>';
+    }).join('') : '<p class="muted small" style="margin:0">No actions logged yet.</p>') + '</div>';
+
+    const linkSession = sessionId || (refs[0] && refs[0].Session_ID) || (last.sessionId || '');
+    h += '<h2>Log an action</h2><form id="actForm" class="form2" autocomplete="off">' +
+      '<div class="field"><label for="fStaff">Your name</label><input id="fStaff" value="' + esc(S.staff) + '" required maxlength="60"></div>' +
+      '<div class="field"><label for="fType">Action</label><select id="fType">' + (S.types.length ? S.types : TYPES).map(function (t) { return '<option>' + esc(t) + '</option>'; }).join('') + '</select></div>' +
+      '<div class="field full"><label for="fComment">Comment: what was done and what was agreed</label><textarea id="fComment" required maxlength="600"></textarea></div>' +
+      '<div class="field"><label for="fOutcome">Outcome</label><input id="fOutcome" maxlength="200" placeholder="e.g. Student attended, feeling calmer"></div>' +
+      '<div class="field"><label for="fNext">Next step</label><input id="fNext" maxlength="200"></div>' +
+      '<div class="field"><label for="fDue">Due date</label><input id="fDue" type="date"></div>' +
+      (refs.length ? '<div class="field"><label for="fRef">Update referral status</label><select id="fRef"><option value="">Leave unchanged</option>' + STATUSES.map(function (s) { return '<option>' + s + '</option>'; }).join('') + '</select></div>' : '') +
+      '<div class="full"><button class="btn" id="fSave" type="submit">Save action</button> <span class="okmsg" id="fOk" role="status"></span><p class="err" id="fErr" role="alert"></p></div></form>';
+    $('drawer').innerHTML = h; $('drawer').hidden = false; $('veil').hidden = false;
+    $('drawer').querySelector('#drClose').onclick = closeDrawer;
+    $('actForm').onsubmit = function (ev) {
+      ev.preventDefault();
+      S.staff = $('fStaff').value.trim();
+      $('fSave').disabled = true; $('fErr').textContent = ''; $('fOk').textContent = '';
+      run('dashAddAction', S.code, {
+        staff: S.staff, type: $('fType').value, comment: $('fComment').value, outcome: $('fOutcome').value, nextStep: $('fNext').value, due: $('fDue').value,
+        studentId: d.id, sessionId: linkSession, referralStatus: $('fRef') ? $('fRef').value : ''
+      }).then(function () {
+        $('fOk').textContent = 'Saved.';
+        return Promise.all([run('dashActions', S.code, 800), d.id ? run('dashStudent', S.code, d.id) : Promise.resolve(null)]);
+      }).then(function (r) {
+        S.actions = r[0].actions || S.actions;
+        loadAnalytics(); renderActions();
+        run('dashLoad', S.code, 300).then(function (x) { S.referrals = x.referrals || S.referrals; renderReferrals(); }).catch(function () {});
+        if (r[1]) { S.student = r[1]; renderStudent(r[1], sessionId); const ok = $('fOk'); if (ok) ok.textContent = 'Action saved.'; }
+        else { openCase(sessionId); const ok = $('fOk'); if (ok) ok.textContent = 'Action saved.'; }
+      }).catch(function (er) { $('fSave').disabled = false; $('fErr').textContent = msg(er); });
+    };
   }
 
   /* ---------- reports ---------- */
-  (function initDates() {
-    const to = new Date(), from = new Date(); from.setDate(from.getDate() - 30);
-    $('to').value = to.toISOString().slice(0, 10);
-    $('from').value = from.toISOString().slice(0, 10);
-  })();
+  $('optNames').addEventListener('change', rpWarn); $('optComments').addEventListener('change', rpWarn);
+  function rpWarn() {
+    const w = $('optNames').checked || $('optComments').checked;
+    $('rpWarn').innerHTML = w ? '<span class="bad">This report will contain personal data and counsellor comments. Share it only with authorised staff.</span>' : 'Default report is anonymous: IDs are masked and only counts and trends are shown. The date range above is used.';
+  }
   $('runReport').onclick = function () {
-    $('reportBody').textContent = 'Generating…'; $('downloadCsv').disabled = true;
-    run('dashReport', S.code, $('from').value, $('to').value).then(function (d) {
-      S.csv = d.csv || ''; $('downloadCsv').disabled = !S.csv;
-      renderReport(d.report, d.count);
-    }).catch(function (e) { $('reportBody').textContent = (e && e.message) || 'Could not build the report.'; });
+    $('rpErr').textContent = ''; $('runReport').disabled = true; $('runReport').textContent = 'Generating…';
+    run('dashReportData', S.code, $('from').value, $('to').value, { names: $('optNames').checked, comments: $('optComments').checked }).then(function (R) {
+      S.R = R; $('reportPaper').innerHTML = reportInner(R); $('reportPaper').hidden = false;
+      $('printReport').disabled = false; $('dlHtml').disabled = false; $('reportPaper').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }).catch(function (e) { $('rpErr').textContent = msg(e); }).then(function () { $('runReport').disabled = false; $('runReport').textContent = 'Generate report'; });
   };
-  function bar(label, value, max) {
-    const pct = max ? Math.round(value / max * 100) : 0;
-    return '<div class="bar"><span>' + esc(label) + '</span><span class="track"><span class="fill" style="width:' + pct + '%"></span></span><span>' + value + '</span></div>';
-  }
-  function renderReport(r, count) {
-    if (!r || !count) { $('reportBody').innerHTML = '<p class="muted">No sessions in this period.</p>'; return; }
-    const levelNames = { 1: 'Level 1 mild', 2: 'Level 2 moderate', 3: 'Level 3 priority', 4: 'Level 4 urgent' };
-    const maxLvl = Math.max(1, r.byLevel[1], r.byLevel[2], r.byLevel[3], r.byLevel[4]);
-    const syms = Object.keys(r.bySymptom).sort(function (a, b) { return r.bySymptom[b] - r.bySymptom[a]; }).slice(0, 8);
-    const maxSym = syms.length ? r.bySymptom[syms[0]] : 1;
-    let html = '<div class="cards">' +
-      '<div class="stat"><span class="n">' + r.totalSessions + '</span><span class="l">Sessions</span></div>' +
-      '<div class="stat"><span class="n">' + (r.avgBefore == null ? '–' : r.avgBefore) + '</span><span class="l">Avg stress before</span></div>' +
-      '<div class="stat"><span class="n">' + (r.avgAfter == null ? '–' : r.avgAfter) + '</span><span class="l">Avg stress after</span></div>' +
-      '<div class="stat"><span class="n">' + (r.avgDrop == null ? '–' : r.avgDrop) + '</span><span class="l">Avg reduction</span></div>' +
-      '<div class="stat"><span class="n">' + r.referralsRequested + '</span><span class="l">Referrals requested</span></div>' +
-      '<div class="stat"><span class="n">' + r.crisisCount + '</span><span class="l">Crisis flags</span></div>' +
-      '</div>';
-    html += '<div class="panel" style="padding:16px"><strong>By triage level</strong><div class="bars">';
-    [1, 2, 3, 4].forEach(function (l) { html += bar(levelNames[l], r.byLevel[l], maxLvl); });
-    html += '</div></div>';
-    html += '<div class="panel" style="padding:16px;margin-top:14px"><strong>Most common presenting feelings</strong><div class="bars">';
-    syms.forEach(function (s) { html += bar(s, r.bySymptom[s], maxSym); });
-    html += '</div></div>';
-    const st = r.referralsByStatus || {};
-    const stKeys = Object.keys(st);
-    if (stKeys.length) {
-      html += '<div class="panel" style="padding:16px;margin-top:14px"><strong>Referral queue by status (all time)</strong><div class="bars">';
-      const maxSt = Math.max.apply(null, stKeys.map(function (k) { return st[k]; }));
-      stKeys.forEach(function (k) { html += bar(k, st[k], maxSt); });
-      html += '</div></div>';
+  function reportInner(R) {
+    const A = R.analytics, k = A.kpi, m = R.meta, t = A.progress.trends, f = A.funnel;
+    const by = $('prepBy').value.trim(), note = $('reviewNote').value.trim();
+    let h = '<h1>Calm Room: Wellbeing Activity and Follow-up Report</h1><p class="sub">' + esc(m.contactName || 'Student Wellbeing Center') + ' · Period ' + esc(A.range.from) + ' to ' + esc(A.range.to) + ' · Generated ' + esc(fmtDate(m.generated)) + (by ? ' · Prepared by ' + esc(by) : '') + '</p>';
+    h += '<p class="sub" style="font-size:11px">Calm Room is a self-guided AI support tool. It is not a diagnostic service and does not replace the Student Wellbeing Center. Stress ratings are self-reported.' + (m.names ? '' : ' Student identifiers are masked in this report.') + '</p>';
+    h += '<h2>Summary</h2><ul>' + A.narrative.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+    const kp = function (n, l) { return '<div><b>' + n + '</b><span>' + l + '</span></div>'; };
+    h += '<div class="kp">' + kp(k.sessions, 'Sessions') + kp(k.students, 'Identified students') + kp(num(k.avgBefore) + ' → ' + num(k.avgAfter), 'Avg stress before → after') + kp(k.improvedPct == null ? '–' : k.improvedPct + '%', 'Sessions with lower stress after') +
+      kp(A.progress.repeatUsers, 'Returning students') + kp(k.referralsRequested, 'Referrals requested') + kp(k.crisis, 'Crisis flags') + kp(k.actions, 'Counsellor actions logged') + '</div>';
+    h += '<h2>Sessions over time</h2>' + dailySvg(A.daily);
+    h += '<h2>Attendee progress</h2><p class="sub">First versus latest stress rating for identified students seen in this period.</p>' +
+      rbars([{ label: 'Improving', value: t.Improving, color: COL.green }, { label: 'Steady', value: t.Steady }, { label: 'Worsening', value: t.Worsening, color: COL.coral }, { label: 'New (one session)', value: t.New, color: COL.glass }, { label: 'No scores', value: t['No scores'], color: COL.line }]);
+    h += '<h2>Triage level</h2>' + rbars([1, 2, 3, 4].map(function (l) { return { label: ['Level 1 mild', 'Level 2 moderate', 'Level 3 priority', 'Level 4 urgent'][l - 1], value: A.byLevel[l], color: [COL.glass, COL.lagoon, COL.amber, COL.coral][l - 1] }; }));
+    h += '<h2>Most common concerns</h2>' + rbars(A.concerns.map(function (c) { return { label: c.label, value: c.n }; }));
+    if (A.exercises.length) h += '<h2>Exercises and stress change</h2><table><thead><tr><th>Exercise</th><th>Uses</th><th>Rated sessions</th><th>Average change (points)</th></tr></thead><tbody>' + A.exercises.map(function (e) { return '<tr><td>' + esc(e.label) + '</td><td>' + e.n + '</td><td>' + e.nDrop + '</td><td>' + (e.avgDrop == null ? '–' : (e.avgDrop > 0 ? '−' : e.avgDrop < 0 ? '+' : '') + Math.abs(e.avgDrop) + (e.nDrop < 5 ? ' (small sample)' : '')) + '</td></tr>'; }).join('') + '</tbody></table>';
+    h += '<h2>Referrals and actions taken</h2><ul><li>Referrals in period: ' + f.total + '; with a logged action: ' + f.withAction + (f.medianHoursToAction != null ? '; median time to first action: ' + f.medianHoursToAction + ' hours' : '') + '; overdue (target ' + f.slaHours + ' h): ' + f.overdue + '.</li>' +
+      '<li>Referral status: ' + (Object.keys(f.byStatus).map(function (s) { return esc(s) + ' ' + f.byStatus[s]; }).join(', ') || 'none') + '.</li>' +
+      '<li>Actions logged: ' + A.actions.total + (Object.keys(A.actions.byType).length ? ' (' + Object.keys(A.actions.byType).map(function (x) { return esc(x) + ' ' + A.actions.byType[x]; }).join(', ') + ')' : '') + '.</li></ul>';
+    if (m.comments) {
+      h += '<h3 style="font-size:13px;margin:10px 0 4px">Action log</h3>' + (R.actionRows.length ? '<table><thead><tr><th>Date</th><th>Student</th><th>Staff</th><th>Action</th><th>Comment</th><th>Outcome / next step</th></tr></thead><tbody>' + R.actionRows.map(function (a) {
+        return '<tr><td>' + esc(fmtDay(a.ts)) + '</td><td>' + esc(a.student) + '</td><td>' + esc(a.staff) + '</td><td>' + esc(a.type) + '</td><td>' + esc(a.comment) + '</td><td>' + esc([a.outcome, a.next].filter(Boolean).join(' · ')) + '</td></tr>';
+      }).join('') + '</tbody></table>' : '<p class="sub">No actions logged in this period.</p>');
     }
-    $('reportBody').innerHTML = html;
+    const flagged = A.students.filter(function (s) { return s.needsFollowUp; });
+    h += '<h2>Students needing follow-up</h2>' + (flagged.length ? '<table><thead><tr><th>Student</th><th>Sessions</th><th>Progress</th><th>Reason</th><th>Last seen</th></tr></thead><tbody>' + flagged.map(function (s) {
+      return '<tr><td>' + esc(s.name ? s.name + ' (' + s.id + ')' : s.id) + '</td><td>' + s.sessions + '</td><td><span class="tag ' + esc(s.trend) + '">' + esc(s.trend) + '</span></td><td>' + esc(s.reasons) + '</td><td>' + esc(fmtDay(s.lastSeen)) + '</td></tr>';
+    }).join('') + '</tbody></table>' : '<p class="sub">No students are currently flagged for follow-up.</p>');
+    h += '<h2>Reviewer comments</h2><div class="box">' + esc(note) + '</div>';
+    h += '<div class="foot">Progress trend: first versus latest "before" stress rating (improving = fell by 1 or more, worsening = rose by 1 or more). Reduction = before minus after, for sessions with both ratings. Follow-up flag: triage level 3 or 4, crisis flag, referral or rising stress, with no counsellor action since the latest session. Prepared from Calm Room session summaries; conversations are not stored.</div>';
+    return h;
   }
-  $('downloadCsv').onclick = function () {
-    if (!S.csv) return;
-    const blob = new Blob([S.csv], { type: 'text/csv' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'calm-room-report-' + $('from').value + '-to-' + $('to').value + '.csv';
-    document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  $('printReport').onclick = function () { window.print(); };
+  $('dlHtml').onclick = function () {
+    if (!S.R) return;
+    const css = $('rpcss').textContent;
+    const doc = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calm Room report</title><style>body{margin:0;padding:24px;background:#fff}@page{size:A4;margin:14mm}' + css + '</style></head><body><div class="rp" style="max-width:860px;margin:0 auto">' + $('reportPaper').innerHTML + '</div></body></html>';
+    download(doc, 'text/html', 'calm-room-report-' + $('from').value + '-to-' + $('to').value + '.html');
+  };
+  function download(text, type, name) {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: type })); a.download = name;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  }
+  function exportCsv(kind) {
+    run('dashExport', S.code, kind, $('from').value, $('to').value).then(function (d) {
+      if (!d.count) { alert('Nothing to export for this period.'); return; }
+      download(d.csv, 'text/csv', 'calm-room-' + kind + '-' + $('from').value + '-to-' + $('to').value + '.csv');
+    }).catch(function (e) { alert(msg(e)); });
+  }
+  $('dlStudents').onclick = function () { exportCsv('students'); };
+  $('dlActions').onclick = function () { exportCsv('actions'); };
+  $('dlSessions').onclick = function () {
+    run('dashReport', S.code, $('from').value, $('to').value).then(function (d) {
+      if (!d.count) { alert('No sessions in this period.'); return; }
+      download(d.csv, 'text/csv', 'calm-room-sessions-' + $('from').value + '-to-' + $('to').value + '.csv');
+    }).catch(function (e) { alert(msg(e)); });
   };
 })();
 </script>
